@@ -4,215 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Markdown 转 HTML 并自定义样式</title>
-    <style>
-        :root {
-            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --line-height: 1.6;
-            --body-padding: 20px;
-            --container-max-width: 800px;
-            --radius: 4px;
-            --transition: 0.3s;
-
-            /* 默认（亮色）主题变量 */
-            --bg: #ffffff;
-            --text: #333333;
-            --content-bg: #f8f9fa;
-            --border: #e1e4e8;
-            --heading: #24292e;
-            --link: #0366d6;
-            --code-bg: rgba(27, 31, 35, 0.05);
-            --pre-bg: #f6f8fa;
-            --blockquote-color: #6a737d;
-            --table-border: #dfe2e5;
-            --table-row-bg: #fff;
-            --table-top-border: #c6cbd1;
-        }
-
-        body {
-            font-family: var(--font-family);
-            line-height: var(--line-height);
-            padding: var(--body-padding);
-            margin: 0;
-            transition: background-color var(--transition), color var(--transition);
-            background-color: var(--bg);
-            color: var(--text);
-        }
-        
-        .container {
-            max-width: var(--container-max-width);
-            margin: 0 auto;
-        }
-        
-        /* 编辑器区域样式 */
-        #editor {
-            width: 100%;
-            min-height: 200px;
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            font-family: monospace;
-            margin-bottom: 20px;
-            resize: vertical;
-            background-color: var(--content-bg);
-            color: var(--text);
-        }
-        
-        /* 主题按钮样式 */
-        .theme-switcher {
-            margin-bottom: 20px;
-        }
-        
-        .theme-btn {
-            padding: 8px 16px;
-            border: none;
-            border-radius: var(--radius);
-            cursor: pointer;
-            margin-right: 10px;
-        }
-        
-        /* Markdown 内容容器 */
-        .markdown-content {
-            padding: 20px;
-            border-radius: var(--radius);
-            transition: background-color var(--transition), color var(--transition);
-            background-color: var(--content-bg);
-            border: 1px solid var(--border);
-        }
-        
-        /* Markdown 内容样式 */
-        .markdown-content h1 {
-            font-size: 2em;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.3em;
-            margin-top: 24px;
-            margin-bottom: 16px;
-            color: var(--heading);
-        }
-        
-        .markdown-content h2 {
-            font-size: 1.5em;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.3em;
-            margin-top: 24px;
-            margin-bottom: 16px;
-            color: var(--heading);
-        }
-        
-        .markdown-content h3 {
-            font-size: 1.25em;
-            margin-top: 24px;
-            margin-bottom: 16px;
-            color: var(--heading);
-        }
-        
-        .markdown-content p {
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        
-        .markdown-content a {
-            text-decoration: none;
-            color: var(--link);
-        }
-        
-        .markdown-content a:hover {
-            text-decoration: underline;
-        }
-        
-        .markdown-content code {
-            font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
-            padding: 0.2em 0.4em;
-            margin: 0;
-            font-size: 85%;
-            border-radius: 3px;
-            background-color: var(--code-bg);
-        }
-        
-        .markdown-content pre {
-            padding: 16px;
-            overflow: auto;
-            line-height: 1.45;
-            border-radius: 3px;
-            background-color: var(--pre-bg);
-        }
-        
-        .markdown-content pre code {
-            padding: 0;
-            margin: 0;
-            background-color: transparent;
-        }
-        
-        .markdown-content blockquote {
-            padding: 0 1em;
-            color: var(--blockquote-color);
-            border-left: 0.25em solid var(--border);
-            margin: 0 0 16px 0;
-        }
-        
-        .markdown-content ul, .markdown-content ol {
-            padding-left: 2em;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        
-        .markdown-content li {
-            margin-bottom: 0.25em;
-        }
-        
-        .markdown-content img {
-            max-width: 100%;
-            box-sizing: initial;
-            background-color: #fff;
-        }
-        
-        .markdown-content table {
-            border-collapse: collapse;
-            width: 100%;
-            margin-bottom: 16px;
-        }
-        
-        .markdown-content table th, .markdown-content table td {
-            padding: 6px 13px;
-            border: 1px solid var(--table-border);
-        }
-        
-        .markdown-content table tr {
-            background-color: var(--table-row-bg);
-            border-top: 1px solid var(--table-top-border);
-        }
-
-        /* 亮色主题变量覆盖 */
-        body.light-theme {
-            --bg: #ffffff;
-            --text: #333333;
-            --content-bg: #f8f9fa;
-            --border: #e1e4e8;
-            --heading: #24292e;
-            --link: #0366d6;
-            --code-bg: rgba(27, 31, 35, 0.05);
-            --pre-bg: #f6f8fa;
-            --blockquote-color: #6a737d;
-            --table-border: #dfe2e5;
-            --table-row-bg: #fff;
-            --table-top-border: #c6cbd1;
-        }
-        
-        /* 暗色主题变量覆盖 */
-        body.dark-theme {
-            --bg: #1a1a1a;
-            --text: #e6e6e6;
-            --content-bg: #2d2d2d;
-            --border: #444;
-            --heading: #f0f0f0;
-            --link: #58a6ff;
-            --code-bg: rgba(110, 118, 129, 0.4);
-            --pre-bg: #161b22;
-            --blockquote-color: #8b949e;
-            --table-border: #444;
-            --table-row-bg: transparent;
-            --table-top-border: #444;
-        }
-    </style>
+    <script src="./markdowntohtml.js"></script>
 </head>
 <body class="light-theme">
     <div class="container">
@@ -223,7 +15,8 @@
             <button class="theme-btn" onclick="switchTheme('dark')">暗色主题</button>
         </div>
         
-        <textarea id="editor" placeholder="在这里输入 Markdown 文本..."># 示例 Markdown
+        <textarea id="editor" placeholder="在这里输入 Markdown 文本...">
+# 示例 Markdown
 
 这是一个 **Markdown** 转 HTML 的示例。
 
@@ -244,41 +37,25 @@ function helloWorld() {
 
 > 这是一个引用示例
 
-[GitHub 链接](https://github.com)</textarea>
+[GitHub 链接](https://github.com)
+
+### 表格示例
+
+| 左对齐 | 居中对齐 | 右对齐 | 左对齐 | 居中对齐 | 右对齐 | 左对齐 | 居中对齐 | 右对齐 | 左对齐 | 居中对齐 | 右对齐 |
+|:------|:-------:|------:|:------|:-------:|------:|:------|:-------:|------:|:------|:-------:|------:|
+| 文本左 | 文本中   | 文本右 | 文本左 | 文本中   | 文本右 | 文本左 | 文本中   | 文本右 | 文本左 | 文本中   | 文本右 |
+| 数据1  | 数据2   | 数据3  | 数据1  | 数据2   | 数据3  | 数据1  | 数据2   | 数据3  | 数据1  | 数据2   | 数据3  |
+
+### 视频示例
+
+<iframe src="//player.bilibili.com/player.html?isOutside=true&aid=115410116550273&bvid=BV1bBWXz6E5d&cid=33260307397&p=1&autoplay=0" border="0" frameborder="no" framespacing="0" allowfullscreen="true" style="width: 100%; height: 550px;" />
+
+</textarea>
         
-        <button onclick="convertMarkdown()">转换为 HTML</button>
+        <button class="theme-btn" onclick="convertMarkdown()">转换为 HTML</button>
         
         <h2>预览结果:</h2>
         <div id="preview" class="markdown-content"></div>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script>
-        
-        // 转换 Markdown 为 HTML
-        let convertMarkdown = () => {
-            const editor = document.getElementById('editor');
-            const preview = document.getElementById('preview');
-            
-            // 获取 Markdown 文本
-            const markdownText = editor.value;
-            
-            // 使用 marked 解析 Markdown
-            const html = marked.parse(markdownText);
-            
-            // 将 HTML 放入预览区域
-            preview.innerHTML = html;
-        }
-        
-        // 主题切换功能
-        let switchTheme = (theme) => {
-            document.body.className = theme + '-theme';
-        }
-        
-        // 页面加载时自动转换一次
-        window.onload = () => {
-            convertMarkdown();
-        };
-    </script>
 </body>
 </html>
